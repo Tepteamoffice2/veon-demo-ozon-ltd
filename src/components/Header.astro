@@ -1,0 +1,113 @@
+---
+import Icon from "./Icon.astro";
+import logo from "../assets/logo.svg?url";
+import { nav, contacts, ask } from "../data/site";
+---
+<header class="header" data-header>
+  <a class="plate" href="#top" aria-label="OZON Village, на початок сторінки"><img src={logo} width="60" height="60" alt="" /></a>
+  <div class="row">
+    <nav class="nav" aria-label="Головне меню">
+      <ul>{nav.map((n) => <li><a href={n.href}>{n.text}</a></li>)}</ul>
+    </nav>
+    <a class="phone" href={contacts.phone.href}>{contacts.phone.text}</a>
+    <a class="btn action" href="#budynky">Підібрати будинок</a>
+  </div>
+  <div class="tools">
+    <a class="call" href={contacts.phone.href} aria-label={`Подзвонити ${contacts.phone.text}`}><Icon name="phone" size={24} /></a>
+    <button class="menu-btn" type="button" aria-haspopup="dialog" aria-controls="menu" data-menu-open>Меню</button>
+  </div>
+</header>
+
+<dialog class="menu" id="menu" aria-label="Меню">
+  <div class="menu__top">
+    <span class="plate plate--menu"><img src={logo} width="60" height="60" alt="" /></span>
+    <button class="menu-btn" type="button" data-menu-close>Закрити</button>
+  </div>
+  <ul class="menu__nav">{nav.map((n) => <li><a href={n.href}>{n.text}</a></li>)}</ul>
+  <div class="menu__contacts">
+    <a class="menu__phone" href={contacts.phone.href}>{contacts.phone.text}</a>
+    <ul class="menu__channels">
+      <li><a class="link" href={ask.general} target="_blank" rel="noopener">WhatsApp</a></li>
+      <li><a class="link" href={contacts.telegram} target="_blank" rel="noopener">Telegram</a></li>
+      <li><a class="link" href={contacts.messenger} target="_blank" rel="noopener">Messenger</a></li>
+    </ul>
+    <p>{contacts.hours}</p>
+  </div>
+</dialog>
+
+<style>
+  /* The layout is always 64px tall; the taller first-screen state is a transform, so nothing shifts. */
+  .header { --shift: calc(196px + clamp(var(--space-md), 2vw, var(--space-xl))); position: absolute; inset: 0 0 auto; z-index: var(--z-nav); height: var(--header-h); display: flex; justify-content: space-between; }
+  :global(.js) .header { position: fixed; }
+  .header::before { content: ""; position: absolute; inset: 0; background: var(--color-bg); border-bottom: 1px solid var(--color-surface); opacity: 0; transition: opacity var(--dur-state) linear; }
+  .header.is-solid::before { opacity: 1; }
+  .plate { position: relative; flex: none; display: grid; place-items: center; width: 64px; height: 64px; background: var(--color-text); transform-origin: 0 0; }
+  .plate img { width: 40px; height: 40px; }
+  .plate:focus-visible { outline-color: var(--color-accent); outline-offset: -5px; }
+  .row { display: none; }
+  .tools { position: relative; display: flex; align-items: center; gap: var(--space-xs); padding-right: var(--space-xs); }
+  .call { display: grid; place-items: center; width: 48px; height: 48px; border-radius: var(--radius); }
+  .menu-btn { min-height: 48px; padding: 0 var(--space-sm); border: 0; background: none; font-weight: 600; cursor: pointer; }
+  .menu-btn:active, .call:active { transform: translateY(1px); }
+  :global(html:not(.js)) .header .menu-btn { display: none; }
+
+  .menu { width: 100%; max-width: none; height: 100%; max-height: none; margin: 0; padding: 0 0 var(--space-lg); border: 0; background: var(--color-field); color: var(--color-text); overflow-y: auto; }
+  .menu[open] { display: flex; flex-direction: column; }
+  .menu::backdrop { background: var(--color-field); }
+  .menu__top { display: flex; align-items: center; justify-content: space-between; padding-right: var(--space-xs); }
+  .menu__nav { padding: var(--space-lg) var(--gutter); }
+  .menu__nav a { display: flex; align-items: center; min-height: 52px; font-family: var(--font-display); font-size: 2rem; font-weight: 600; line-height: 1.15; letter-spacing: -0.025em; text-decoration: none; }
+  .menu__contacts { margin-top: auto; padding-inline: var(--gutter); }
+  .menu__phone { display: inline-flex; align-items: center; min-height: 48px; font-family: var(--font-display); font-size: var(--text-title); font-weight: 600; text-decoration: none; }
+  .menu__channels { display: flex; gap: var(--space-lg); margin-bottom: var(--space-xs); }
+  :global(html:has(dialog[open])) { overflow: hidden; }
+
+  @media (min-width: 68.75rem) {
+    .tools { display: none; }
+    .row { position: relative; display: flex; align-items: center; gap: clamp(var(--space-md), 2vw, var(--space-xl)); padding-right: max(var(--gutter), calc((100% - var(--container)) / 2 + var(--gutter))); transition: transform var(--dur-state) var(--ease-out); }
+    .plate { transition: transform var(--dur-state) var(--ease-out); }
+    .nav ul { display: flex; gap: clamp(var(--space-md), 1.7vw, var(--space-lg)); }
+    .nav a, .phone { display: inline-flex; align-items: center; min-height: 44px; white-space: nowrap; text-decoration: underline; text-decoration-color: transparent; text-decoration-thickness: 2px; text-underline-offset: 0.25em; transition: text-decoration-color var(--dur-press) linear; }
+    .nav a:hover, .phone:hover { text-decoration-color: currentColor; }
+    .phone { font-weight: 600; font-variant-numeric: tabular-nums; }
+    .action { width: 196px; min-height: 44px; padding-inline: var(--space-sm); }
+    :global(html:not(.js)) .action { display: none; }
+    :global(.js) .header:not(.is-past) .action { opacity: 0; visibility: hidden; }
+    :global(.js) .header:not(.is-past) .row { transform: translateX(var(--shift)); }
+    .header:not(.is-solid) .plate { transform: scale(1.375); }
+    :global(.js) .header:not(.is-solid) .row { transform: translate(var(--shift), 12px); }
+  }
+</style>
+
+<script>
+  const header = document.querySelector<HTMLElement>("[data-header]")!;
+  const hero = document.getElementById("hero")!;
+  const contacts = document.getElementById("kontakty");
+  const bar = document.querySelector<HTMLElement>("[data-bar]");
+  let queued = false;
+  const update = () => {
+    queued = false;
+    const y = window.scrollY;
+    const past = y > Math.min(window.innerHeight, hero.offsetHeight) - 120;
+    header.classList.toggle("is-solid", y > 16);
+    header.classList.toggle("is-past", past);
+    if (bar && contacts) {
+      const shown = past && contacts.getBoundingClientRect().top > window.innerHeight - 72;
+      bar.classList.toggle("is-shown", shown);
+      bar.inert = !shown;
+    }
+  };
+  const queue = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
+  addEventListener("scroll", queue, { passive: true });
+  addEventListener("resize", queue);
+  update();
+
+  const menu = document.getElementById("menu") as HTMLDialogElement;
+  const openBtn = document.querySelector<HTMLButtonElement>("[data-menu-open]")!;
+  let viaLink = false; // after a link the focus stays with the chosen section
+  openBtn.addEventListener("click", () => menu.showModal());
+  document.querySelector("[data-menu-close]")!.addEventListener("click", () => menu.close());
+  menu.addEventListener("click", (e) => { if ((e.target as Element).closest('a[href^="#"]')) { viaLink = true; menu.close(); } });
+  menu.addEventListener("close", () => { if (!viaLink) openBtn.focus({ preventScroll: true }); viaLink = false; });
+  matchMedia("(min-width: 68.75rem)").addEventListener("change", (e) => { if (e.matches && menu.open) menu.close(); });
+</script>

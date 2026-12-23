@@ -1,0 +1,112 @@
+---
+import Section from "./Section.astro";
+import Pic from "./Pic.astro";
+import { houses, areaGroups, projects } from "../data/site";
+import vesna from "../assets/houses/villa-vesna-b.jpg";
+import skelya from "../assets/houses/villa-skelya.jpg";
+import mriya from "../assets/houses/villa-mriya.jpg";
+
+const pics = { s: { slug: "villa-vesna-b", img: vesna }, m: { slug: "villa-skelya", img: skelya }, l: { slug: "villa-mriya", img: mriya } };
+const steps = areaGroups.map((g) => {
+  const house = houses.find((h) => h.slug === pics[g.id].slug)!;
+  return { ...g, house, img: pics[g.id].img, count: houses.filter((h) => h.areaGroup === g.id).length, side: Math.sqrt(house.area) };
+});
+const total = steps.reduce((n, s) => n + s.side, 0);
+---
+<Section id="hero" rec="R-001,R-002" class="hero" labelledby="hero-title">
+  <div class="text container">
+    <h1 id="hero-title" data-rec="R-001,SEO-R001"><span class="l1">Будинок із власною ділянкою</span> <span class="l2">за 15 хвилин від центру Івано-Франківська</span></h1>
+    <p class="lead">Котеджне містечко OZON Village у Чернієві: 17&nbsp;проєктів, охорона 24/7, розтермінування 12&nbsp;місяців.</p>
+    <a class="btn" href="#budynky">Підібрати будинок</a>
+  </div>
+  <ul class="street" role="list">
+    {steps.map((s) => (
+      <li class={`step step--${s.id}`} style={`--s:${s.side.toFixed(4)}`}>
+        <a href="#budynky" data-pick-area={s.id}>
+          <span class="label">
+            <span class="visually-hidden">Показати будинки </span><span class="range">{s.hero}</span><span class="visually-hidden">, </span>
+            <span class="count">{projects(s.count)}</span>
+          </span>
+          <span class="frame"><Pic src={s.img} alt={`${s.house.name}, ${s.house.area} м², візуалізація фасаду`}
+            sizes={`(min-width: 43.75rem) ${Math.ceil((s.side / total) * 118)}vw, ${Math.round(s.side * 4.36)}vw`}
+            widths={[360, 480, 640, 840, 1024]} priority={s.id === "l"} eager /></span>
+        </a>
+      </li>
+    ))}
+  </ul>
+  <p class="note">Візуалізації. Розмір кадру відповідає площі будинку.</p>
+</Section>
+
+<style>
+  :global(.hero) { position: relative; background: var(--color-field); display: flex; flex-direction: column; }
+  .text { padding-top: calc(var(--header-h) + var(--space-lg)); }
+  .l1, .l2 { display: block; }
+  .l1 { font-size: var(--text-display); line-height: 1.02; letter-spacing: -0.035em; }
+  .l2 { margin-top: var(--space-sm); font-size: var(--text-display-2); line-height: 1.1; letter-spacing: -0.025em; }
+  .lead { margin-top: var(--space-md); max-width: 34em; }
+  .btn { margin-top: var(--space-lg); }
+
+  /* Phone: three steps from the left edge, one scale (k = 4.36vw), the words stand in the free sky. */
+  .street { margin-top: var(--space-xl); }
+  .step a { display: flex; align-items: flex-end; gap: var(--space-sm); text-decoration: none; }
+  .frame { display: block; flex: none; order: -1; width: calc(var(--s) * 4.36%); aspect-ratio: 16 / 9; overflow: hidden; transform-origin: 0 100%; }
+  .frame :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .step--l .frame :global(img) { object-position: 88% 50%; }
+  .label { padding-bottom: var(--space-xs); line-height: 1.2; }
+  .range { display: block; font-family: var(--font-display); font-weight: 600; font-size: clamp(0.9375rem, 4.4vw, 1.5rem); letter-spacing: -0.02em; white-space: nowrap; text-decoration: underline; text-decoration-color: transparent; text-decoration-thickness: 2px; text-underline-offset: 0.2em; transition: text-decoration-color var(--dur-press) linear; }
+  .count { display: block; margin-top: var(--space-2xs); font-size: var(--text-sm); color: var(--color-muted); }
+  .step a:hover .range { text-decoration-color: currentColor; }
+  .step a { position: relative; }
+  .step a:focus-visible { outline: none; }
+  .step a:focus-visible::after { content: ""; position: absolute; inset: 0; pointer-events: none; box-shadow: inset 0 0 0 3px var(--color-focus), inset 0 0 0 6px var(--color-bg); }
+  .step--l a { flex-direction: column; align-items: flex-start; gap: 0; }
+  .step--l .label { display: flex; align-items: baseline; gap: var(--space-sm); padding: var(--space-sm) var(--gutter) 0; }
+  .note { padding: var(--space-xs) var(--gutter) var(--space-lg); font-size: var(--text-sm); line-height: 1.4; color: var(--color-muted); }
+
+  @media (min-width: 43.75rem) {
+    /* The 80vw cap keeps portrait tablets from getting an empty sky. */
+    :global(.hero) { min-height: min(100svh, 84vw); }
+    .text { padding-top: calc(var(--header-h) + var(--space-2xl) - var(--space-xs)); margin-bottom: var(--space-md); }
+    .l1 { max-width: 13em; }
+    .lead { max-width: min(36em, 52vw); }
+    .street { display: flex; align-items: flex-end; margin-top: auto; }
+    .step { flex: var(--s) 1 0; min-width: 0; }
+    .step a, .step--l a { display: flex; flex-direction: column; align-items: stretch; gap: 0; }
+    .step .frame, .step--l .frame { order: 0; width: 100%; aspect-ratio: 3 / 2; transform-origin: 50% 100%; }
+    .step .label, .step--l .label { display: block; padding: var(--space-xs) var(--space-sm) var(--space-sm) var(--space-md); }
+    .step--s .label { padding-left: max(var(--gutter), calc((100vw - var(--container)) / 2 + var(--gutter))); }
+    .range { font-size: var(--text-title); }
+    .count { margin-top: 0; }
+  }
+  /* One line from the width where it fits; a fixed break keeps the font swap from moving the page. */
+  @media (min-width: 64rem) { .l1 { max-width: none; white-space: nowrap; } }
+  @media (min-width: 68.75rem) {
+    .text { margin-bottom: -6.7%; }
+    .note { position: absolute; right: var(--gutter); width: 25ch; padding: 0 0 var(--space-sm); text-align: right; bottom: calc(42.254vw * 2 / 3); }
+  }
+  @media (max-width: 68.7499rem) {
+    .range { font-size: clamp(0.9375rem, 0.2rem + 2.4vw, 1.5rem); }
+  }
+  @media (max-width: 43.7499rem) {
+    .range { font-size: clamp(0.9375rem, 4.4vw, 1.5rem); }
+  }
+  @media (min-width: 43.75rem) and (max-height: 47.49rem) {
+    .step .frame, .step--l .frame { aspect-ratio: 16 / 9; }
+  }
+  @media (min-width: 68.75rem) and (max-height: 47.49rem) {
+    .text { margin-bottom: -5.6%; }
+    .note { bottom: calc(42.254vw * 9 / 16); }
+  }
+
+  /* Effect 1: the houses grow to scale from the common ground line. The words never move. */
+  @media (prefers-reduced-motion: no-preference) {
+    .frame { animation: grow 450ms var(--ease-out) backwards; }
+    .step--m .frame { animation-delay: 60ms; }
+    .step--l .frame { animation-delay: 120ms; }
+  }
+  @media (prefers-reduced-motion: no-preference) and (min-width: 43.75rem) {
+    .frame { animation-name: grow-wide; animation-duration: 700ms; }
+  }
+  @keyframes grow { from { transform: scale(.94); } }
+  @keyframes grow-wide { from { transform: scale(.88); } }
+</style>

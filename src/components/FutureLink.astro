@@ -1,0 +1,20 @@
+---
+// A future page that is not built yet: an inactive element with a short note instead of a link.
+// Never point it to the client's current site.
+interface Props { note: string; class?: string; }
+const { note, class: cls } = Astro.props;
+---
+<span class:list={["future-link", cls]} role="link" aria-disabled="true" tabindex="0">
+  <span class="future-link__text"><slot /></span>
+  <span class="future-link__note" aria-hidden="true">{note}</span>
+  <span class="visually-hidden">({note})</span>
+</span>
+
+<style is:global>
+  
+  .future-link[aria-disabled="true"] { position: relative; display: inline-flex; align-items: center; min-height: 44px; color: var(--future-color, var(--color-muted)); cursor: default; }
+  .future-link__text { text-decoration: underline dotted; text-decoration-thickness: 1px; text-underline-offset: 0.25em; }
+  .future-link__note { position: absolute; left: 0; bottom: calc(100% - var(--space-xs)); z-index: var(--z-tip); padding: var(--space-xs) var(--space-sm); border-radius: var(--radius); background: var(--color-text); color: var(--color-bg); font-size: var(--text-sm); line-height: 1.2; white-space: nowrap; opacity: 0; visibility: hidden; pointer-events: none; }
+  .future-link:hover .future-link__note { opacity: 1; visibility: visible; transition: opacity var(--dur-press) linear 200ms, visibility 0s linear 200ms; }
+  .future-link:focus-visible .future-link__note { opacity: 1; visibility: visible; }
+</style>

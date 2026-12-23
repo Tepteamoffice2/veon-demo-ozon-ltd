@@ -1,0 +1,44 @@
+---
+import Section from "./Section.astro";
+import Pic from "./Pic.astro";
+import FutureLink from "./FutureLink.astro";
+import overview from "../assets/build/overview.jpg";
+import { PHOTO_DATE, SOON } from "../data/site";
+---
+<Section id="kompaniia" class="company" labelledby="company-title">
+  <div class="container grid">
+    <h2 id="company-title">Після будівництва містечко обслуговує власна компанія</h2>
+    <p class="founders"><span class="small">Засновники OZON Development:</span> <span class="who">Олег Шеремета і&nbsp;Любомир&nbsp;Кітраль.</span></p>
+    <div class="copy">
+      <p class="services lead">Також виконуємо індивідуальне проєктування, ремонт під&nbsp;ключ, ландшафтний дизайн та&nbsp;архітектурно-девелоперський супровід.</p>
+      <FutureLink note={SOON}>Про компанію</FutureLink>
+    </div>
+    <figure>
+      <Pic src={overview} alt="Будинки містечка OZON Village серед молодих сосен" sizes="(min-width: 90rem) 794px, (min-width: 43.75rem) 56vw, 95vw" />
+      <figcaption>{PHOTO_DATE}</figcaption>
+    </figure>
+  </div>
+</Section>
+
+<style>
+  :global(.company) { --pad-top: var(--section-l); background: var(--color-surface); padding-bottom: var(--section-s); }
+  .small { display: block; color: var(--color-muted); }
+  .who { display: block; margin-top: var(--space-2xs); font-family: var(--font-display); font-weight: 600; font-size: var(--text-title); line-height: 1.25; letter-spacing: -0.01em; text-wrap: balance; }
+  .services { max-width: 26em; margin-bottom: var(--space-sm); }
+  .grid { display: grid; gap: var(--space-xl); }
+  figure :global(img) { width: 100%; }
+  @media (min-width: 43.75rem) {
+    .founders { margin-top: calc(-1 * var(--space-lg)); }
+    .grid { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--space-2xl) var(--gap); }
+    h2, .founders { grid-column: 1 / -1; }
+    h2 { max-width: 17em; }
+    .copy { grid-column: span 5; align-self: end; padding-right: var(--space-lg); }
+    figure { grid-column: span 7; }
+    figure :global(img) { aspect-ratio: 16 / 9; object-fit: cover; object-position: 50% 80%; }
+  }
+  @media (min-width: 68.75rem) {
+    h2 { grid-column: span 8; }
+    .founders { grid-column: span 4; align-self: end; margin: 0; }
+    figure :global(img) { aspect-ratio: 2; }
+  }
+</style>

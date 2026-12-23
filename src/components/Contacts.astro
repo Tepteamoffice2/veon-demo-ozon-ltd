@@ -1,0 +1,53 @@
+---
+import Section from "./Section.astro";
+import FutureLink from "./FutureLink.astro";
+import { contacts, ask, SOON } from "../data/site";
+---
+<Section id="kontakty" rec="R-001,R-006" class="contacts" labelledby="contacts-title">
+  <div class="container">
+    <h2 id="contacts-title">Запитайте про свій будинок</h2>
+    <a class="phone" href={contacts.phone.href}>{contacts.phone.text}</a>
+    <ul class="channels" role="list">
+      <li><a class="btn btn--dark" href={ask.general} target="_blank" rel="noopener">WhatsApp</a></li>
+      <li><a class="btn btn--dark" href={contacts.telegram} target="_blank" rel="noopener">Telegram</a></li>
+      <li><a class="btn btn--dark" href={contacts.messenger} target="_blank" rel="noopener">Messenger</a></li>
+      <li class="mail"><a class="link" href={contacts.mail.href}>{contacts.mail.text}</a></li>
+    </ul>
+    <div class="facts">
+      <div>
+        <p>Пн–Пт 10:00–18:00. Субота й&nbsp;неділя за&nbsp;попереднім записом.</p>
+        <p class="second"><a class="link" href={contacts.phone2.href}>{contacts.phone2.text}</a></p>
+        <FutureLink note={SOON}>Запис на перегляд</FutureLink>
+      </div>
+      <address>
+        <p><strong>Відділ продажу:</strong><br />м.&nbsp;Івано-Франківськ, вул.&nbsp;Гетьмана&nbsp;Мазепи,&nbsp;72</p>
+        <p><strong>Містечко:</strong><br />с.&nbsp;Черніїв, вул.&nbsp;Озонова</p>
+      </address>
+      <p class="coop"><strong>З питань співпраці:</strong><br /><a href={contacts.coopPhone.href}>{contacts.coopPhone.text}</a>, <a href={contacts.coopMail.href}>{contacts.coopMail.text}</a></p>
+    </div>
+  </div>
+</Section>
+
+<style>
+  :global(.contacts) { --pad-top: var(--section-s); --future-color: var(--color-accent-ink); background: var(--color-accent); color: var(--color-accent-ink); padding-bottom: var(--section-s); }
+  .phone { display: inline-flex; align-items: center; min-height: 44px; margin: var(--space-md) 0 var(--space-lg) -0.04em; font-family: var(--font-display); font-weight: 600; font-size: var(--text-phone); line-height: 1.15; letter-spacing: -0.035em; white-space: nowrap; font-variant-numeric: tabular-nums; text-decoration: underline; text-decoration-color: transparent; text-decoration-thickness: 2px; text-underline-offset: 0.12em; transition: text-decoration-color var(--dur-press) linear; }
+  .phone:hover { text-decoration-color: currentColor; }
+  .link:hover { color: inherit; }
+  .channels { display: grid; gap: var(--space-xs); }
+  .channels .btn { width: 100%; }
+  .facts { display: grid; gap: var(--space-lg); margin-top: var(--space-xl); }
+  address { font-style: normal; display: grid; gap: var(--space-md); }
+  strong { font-weight: 600; }
+  .coop a { display: inline-flex; align-items: center; min-height: 44px; overflow-wrap: anywhere; }
+  .coop a:hover { text-decoration-thickness: 2px; }
+
+  @media (min-width: 43.75rem) {
+    .phone { margin-block: var(--space-lg) var(--space-xl); }
+    .channels { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-xs); }
+    .channels .btn { min-width: 148px; }
+    .mail { margin-left: var(--space-md); }
+    .facts { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); margin-top: var(--space-2xl); padding-top: var(--space-lg); border-top: 1px solid var(--color-accent-ink); }
+    .facts > * { grid-column: span 6; }
+  }
+  @media (min-width: 68.75rem) { .facts > * { grid-column: span 4; } }
+</style>

@@ -1,0 +1,238 @@
+---
+import type { ImageMetadata } from "astro";
+import Section from "./Section.astro";
+import Pic from "./Pic.astro";
+import Icon from "./Icon.astro";
+import FutureLink from "./FutureLink.astro";
+import { houses, areaGroups, bedrooms, projects, ask, SOON } from "../data/site";
+
+const files = import.meta.glob<{ default: ImageMetadata }>("../assets/houses/*.jpg", { eager: true });
+const img = (slug: string) => files[`../assets/houses/${slug}.jpg`].default;
+const n = houses.length;
+
+const filters = [
+  { name: "area", legend: "Площа", options: areaGroups.map((g) => ({ value: g.id, text: g.label, count: houses.filter((h) => h.areaGroup === g.id).length })) },
+  { name: "beds", legend: "Спальні", options: [2, 3, 5].map((b) => ({ value: String(b), text: String(b), count: houses.filter((h) => h.beds === b).length })) },
+  { name: "plot", legend: "Ділянка", options: [{ value: "std", text: "До 10 ар" }, { value: "big", text: "10–25 ар" }].map((o) => ({ ...o, count: houses.filter((h) => h.plotGroup === o.value).length })) },
+];
+---
+<Section id="budynky" rec="R-003,R-004,R-006" class="houses" labelledby="houses-title">
+  <div class="container">
+    <h2 id="houses-title">17 проєктів від&nbsp;149 до&nbsp;406&nbsp;м²</h2>
+    <p class="lead intro">Розмір кадру відповідає площі будинку: більший кадр, більший дім.</p>
+
+    <div class="filter" role="group" aria-label="Підбір будинку" data-filter>
+      {filters.map((f) => (
+        <fieldset class={`group group--${f.name}`}>
+          <legend>{f.legend}</legend>
+          <div class="options">
+            {[{ value: "", text: "Усі", count: n }, ...f.options].map((o) => (
+              <span class="option">
+                <input type="radio" name={f.name} id={`${f.name}-${o.value || "all"}`} value={o.value} checked={o.value === ""} autocomplete="off" />
+                <label for={`${f.name}-${o.value || "all"}`}>
+                  <Icon name="check" size={12} class="tick" />
+                  {f.name === "beds" && o.value ? <><span aria-hidden="true">{o.text}</span><span class="visually-hidden">{bedrooms(Number(o.value))}</span></> : o.text}<span class="visually-hidden">, {projects(o.count)}</span>
+                </label>
+              </span>
+            ))}
+          </div>
+        </fieldset>
+      ))}
+    </div>
+
+    <div class="status">
+      <p class="found" aria-live="polite" aria-atomic="true" data-found>Знайдено 17 із 17 проєктів</p>
+      <button class="link reset" type="button" data-reset hidden>Скинути</button>
+      <p class="kind">Візуалізації</p>
+    </div>
+
+    <div class="wrap">
+      <div class="street">
+        <ul role="list" class="list" data-list>
+          {houses.map((h) => (
+            <li class="house" data-area={h.areaGroup} data-beds={h.beds} data-plot={h.plotGroup} style={`--s:${Math.sqrt(h.area).toFixed(4)}`}>
+              <div class="frame">
+                <Pic src={img(h.slug)} alt={`${h.name}, ${h.area} м², візуалізація фасаду`} widths={[280, 440, 640, 860]}
+                  sizes={`(min-width: 68.75rem) ${Math.round(Math.sqrt(h.area) * 21.2)}px, (min-width: 43.75rem) ${(Math.sqrt(h.area) * 2).toFixed(1)}vw, ${(Math.sqrt(h.area) * 2.564).toFixed(1)}vw`} />
+              </div>
+              <div class="data">
+                <h3><span class="area">{h.area}&nbsp;м²</span> <span class="name">{h.name}</span></h3>
+                <p class="meta"><span>{bedrooms(h.beds)}<span class="comma">,</span></span> <span>ділянка&nbsp;{h.plot}&nbsp;ар</span></p>
+                <a class="link" href={ask.house(h)} target="_blank" rel="noopener">Запитати<span class="long">&nbsp;про цей будинок</span><span class="visually-hidden">: {h.name}, {h.area} м²</span></a>
+              </div>
+            </li>
+          ))}
+        </ul>
+        <div class="tail" data-tail>
+          <button class="btn btn--line more" type="button" data-more hidden>Показати ще 9</button>
+          <div class="plots">
+            <p>Які ділянки вільні зараз, підкаже <a href={ask.plots} target="_blank" rel="noopener">відділ продажу</a>.</p>
+            <FutureLink note={SOON}>Генплан зі статусами</FutureLink>
+          </div>
+        </div>
+      </div>
+      <div class="empty" data-empty hidden>
+        <p class="empty__text">За цими параметрами проєктів немає</p>
+        <div class="empty__actions">
+          <button class="btn btn--line" type="button" data-reset-empty>Скинути</button>
+          <a class="link" href={ask.general} target="_blank" rel="noopener">Написати менеджеру</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</Section>
+
+<style>
+  :global(.houses) { --pad-top: var(--section-s); padding-bottom: var(--section-l); }
+  .intro { margin-top: var(--space-md); max-width: 36em; }
+
+  .filter { display: grid; gap: var(--space-md); margin-top: var(--space-lg); }
+  :global(html:not(.js)) .filter { display: none; }
+  legend { padding: 0; margin-bottom: var(--space-xs); font-size: var(--text-sm); color: var(--color-muted); }
+  .options { display: flex; flex-wrap: wrap; gap: var(--space-xs); }
+  .option { position: relative; display: flex; }
+  .option input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; z-index: 1; cursor: pointer; }
+  .option label { position: relative; display: inline-flex; align-items: center; justify-content: center; width: 100%; min-height: 44px; padding-inline: var(--space-lg); border: 1px solid var(--color-border); border-radius: var(--radius); font-size: var(--text-md); line-height: 1.2; white-space: nowrap; transition: background-color var(--dur-press) linear; }
+  .option input:hover + label { background: var(--color-surface); }
+  .option input:active + label { transform: translateY(1px); }
+  .option input:checked + label { background: var(--color-text); border-color: var(--color-text); color: var(--color-bg); }
+  .option input:focus-visible + label { outline: 3px solid var(--color-focus); outline-offset: 3px; }
+  .option :global(.tick) { position: absolute; left: 7px; top: calc(50% - 6px); visibility: hidden; }
+  .option input:checked + label :global(.tick) { visibility: visible; }
+
+  .status { display: flex; flex-wrap: wrap; align-items: center; column-gap: var(--space-lg); min-height: 44px; margin-top: var(--space-md); }
+  .found { font-weight: 600; font-variant-numeric: tabular-nums; }
+  .kind { margin-left: auto; font-size: var(--text-sm); color: var(--color-muted); }
+
+  .wrap { container-type: inline-size; margin-top: var(--space-md); }
+  .street { --k: 2.793cqi; }
+  .list { display: grid; gap: var(--space-lg); }
+  .house { display: flex; gap: var(--space-md); align-items: flex-start; }
+  .house:focus { outline: none; }
+  .house:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 6px; }
+  .frame { flex: none; width: calc(var(--k) * var(--s)); aspect-ratio: 16 / 9; overflow: hidden; background: var(--color-field); }
+  .frame :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .data { min-width: 0; margin-top: calc(-1 * var(--space-2xs)); }
+  h3 { letter-spacing: 0; }
+  .area { display: block; font-size: var(--text-title); line-height: 1.15; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+  .name { display: block; font-family: var(--font-body); font-size: var(--text-sm); font-weight: 600; line-height: 1.4; }
+  .meta { font-size: var(--text-sm); line-height: 1.4; color: var(--color-muted); }
+  .meta > span { display: block; }
+  .comma, .long { display: none; }
+  .house .link { font-size: var(--text-sm); margin-bottom: calc(-1 * var(--space-sm)); }
+
+  .tail { margin-top: var(--space-xl); }
+  .more { width: 100%; }
+  .more:not([hidden]) + .plots { margin-top: var(--space-lg); }
+  .plots { max-width: 34em; }
+  .plots a:hover { text-decoration-thickness: 2px; }
+
+  [hidden] { display: none !important; }
+  .empty { padding-block: var(--space-xl) var(--space-2xl); }
+  .empty__text { font-family: var(--font-display); font-weight: 600; font-size: var(--text-title); line-height: 1.25; text-wrap: balance; }
+  .empty__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-md) var(--space-lg); margin-top: var(--space-lg); }
+
+  @media (max-width: 43.7499rem) {
+    .group--area .options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .group--beds, .group--plot { position: relative; padding-left: var(--space-2xl); }
+    .group--beds legend, .group--plot legend { position: absolute; left: 0; top: 12px; margin: 0; line-height: 20px; }
+    .group--beds .options, .group--plot .options { gap: var(--space-2xs); }
+    .group--beds label, .group--plot label { padding-inline: calc(var(--space-md) + var(--space-3xs)); font-size: var(--text-sm); }
+    .group--beds :global(.tick), .group--plot :global(.tick) { left: 4px; }
+    .filter { gap: var(--space-sm); }
+  }
+
+  @media (min-width: 43.75rem) {
+    .filter { display: flex; flex-wrap: wrap; gap: var(--space-md) var(--space-xl); margin-top: var(--space-xl); }
+    .wrap { margin-top: var(--space-lg); }
+    /* One street: rows on a common ground line, k is the same for every house. */
+    .street { --k: 2cqi; display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--space-2xl) 2.2cqi; }
+    .list { display: contents; }
+    .house { flex-direction: column; align-items: flex-start; gap: var(--space-md); width: calc(var(--k) * var(--s)); }
+    .frame { width: 100%; }
+    .data { width: 100%; margin: 0; }
+    .name { margin-top: var(--space-2xs); font-size: var(--text-md); }
+    .meta { font-size: var(--text-md); }
+    .house .link { font-size: var(--text-md); }
+    .tail { flex: 1 1 100%; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-lg) var(--space-2xl); margin: 0; }
+    .tail.is-full { flex: 1 1 280px; min-width: 0; }
+    .more { width: auto; }
+    .more:not([hidden]) + .plots { margin-top: 0; }
+  }
+  @media (min-width: 68.75rem) {
+    .street { --k: min(1.5407cqi, 21.2px); column-gap: min(2.325cqi, 32px); }
+  }
+  /* The full words appear only when the smallest frame is wide enough for them. */
+  @container (min-width: 76rem) {
+    .meta > span, .comma, .long { display: inline; }
+    .long { white-space: nowrap; }
+  }
+  .plots :global(.future-link .future-link__note) { bottom: auto; top: calc(100% - var(--space-xs)); }
+  @media (max-width: 43.7499rem) { .found { line-height: 44px; } .status .reset { margin-left: auto; } .kind { flex-basis: 100%; margin-left: 0; } }
+</style>
+
+<script>
+  const $ = <T extends Element>(s: string) => document.querySelector<T>(s)!;
+  const items = [...document.querySelectorAll<HTMLElement>("[data-list] > li")];
+  const radios = [...document.querySelectorAll<HTMLInputElement>("[data-filter] input")];
+  const found = $<HTMLElement>("[data-found]"), reset = $<HTMLButtonElement>("[data-reset]");
+  const more = $<HTMLButtonElement>("[data-more]"), tail = $<HTMLElement>("[data-tail]");
+  const empty = $<HTMLElement>("[data-empty]");
+  const phone = matchMedia("(max-width: 43.7499rem)"), wide = matchMedia("(min-width: 68.75rem)");
+  const still = matchMedia("(prefers-reduced-motion: reduce)");
+  const ease = "cubic-bezier(.2, .7, .2, 1)";
+  let expanded = false;
+
+  // Full rows first: 8 houses on a computer, 9 on a tablet, 6 on a phone.
+  const firstStep = () => (phone.matches ? 6 : wide.matches ? 8 : 9);
+  const value = (name: string) => radios.find((r) => r.name === name && r.checked)?.value ?? "";
+
+  function apply(animate: boolean) {
+    const before = new Map(items.filter((li) => !li.hidden).map((li) => [li, li.getBoundingClientRect()]));
+    const want = { area: value("area"), beds: value("beds"), plot: value("plot") };
+    const match = items.filter((li) =>
+      (!want.area || li.dataset.area === want.area) && (!want.beds || li.dataset.beds === want.beds) && (!want.plot || li.dataset.plot === want.plot));
+    const shown = expanded ? match : match.slice(0, firstStep());
+    const rest = match.length - shown.length;
+    items.forEach((li) => { li.hidden = !shown.includes(li); });
+    found.textContent = `Знайдено ${match.length} із 17 проєктів`;
+    reset.hidden = !(want.area || want.beds || want.plot) || match.length === 0;
+    more.hidden = rest === 0;
+    more.textContent = `Показати ще ${rest}`;
+    tail.classList.toggle("is-full", rest === 0);
+    tail.hidden = match.length === 0;
+    empty.hidden = match.length > 0;
+
+    if (!animate || still.matches) return;
+    // Effect 2: the houses that stay move to their new places, so it is clear what has gone.
+    for (const li of shown) {
+      li.getAnimations().forEach((a) => a.cancel());
+      const from = before.get(li), to = li.getBoundingClientRect();
+      if (!from) li.animate([{ opacity: 0 }, { opacity: 1 }], { duration: phone.matches ? 180 : 320, easing: "linear" });
+      else if (!phone.matches && (from.x !== to.x || from.y !== to.y))
+        li.animate([{ transform: `translate(${from.x - to.x}px, ${from.y - to.y}px)` }, { transform: "none" }], { duration: 320, easing: ease });
+    }
+  }
+  const pick = (area: string) => {
+    radios.forEach((r) => { r.checked = r.value === (r.name === "area" ? area : ""); });
+    expanded = false;
+  };
+
+  radios.forEach((r) => r.addEventListener("change", () => { expanded = false; apply(true); }));
+  const clear = () => { pick(""); apply(true); radios[0].focus({ preventScroll: true }); };
+  reset.addEventListener("click", clear);
+  $<HTMLButtonElement>("[data-reset-empty]").addEventListener("click", clear);
+  more.addEventListener("click", () => {
+    const next = items.filter((li) => !li.hidden).length;
+    expanded = true;
+    apply(true);
+    const first = items.filter((li) => !li.hidden)[next];
+    first.tabIndex = -1;
+    first.focus({ preventScroll: true });
+  });
+  document.querySelectorAll<HTMLElement>("[data-pick-area]").forEach((a) =>
+    a.addEventListener("click", () => { pick(a.dataset.pickArea!); apply(false); }));
+  [phone, wide].forEach((m) => m.addEventListener("change", () => apply(false)));
+  addEventListener("pageshow", (e) => { if (e.persisted) apply(false); });
+  apply(false);
+</script>

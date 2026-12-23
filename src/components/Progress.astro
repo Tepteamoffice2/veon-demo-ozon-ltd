@@ -1,0 +1,79 @@
+---
+import Section from "./Section.astro";
+import Pic from "./Pic.astro";
+import FutureLink from "./FutureLink.astro";
+import gateRender from "../assets/town/gate-render.jpg";
+import gatePhoto from "../assets/build/gate-photo.jpg";
+import ready from "../assets/build/house-ready.jpg";
+import gable from "../assets/build/house-gable.jpg";
+import row from "../assets/build/houses-row.jpg";
+import frame from "../assets/build/house-progress.jpg";
+import { ask, PHOTO_DATE, SOON } from "../data/site";
+---
+<Section id="khid" rec="R-005" class="progress" labelledby="progress-title">
+  <div class="container">
+    <div class="head">
+      <h2 id="progress-title">Порівняйте в’їзд із&nbsp;візуалізацією</h2>
+      <p>У&nbsp;2025&nbsp;році завершено оздоблення в’їзної групи, полив відпочинкової зони та&nbsp;водомірний вузол насосної підстанції.</p>
+    </div>
+    <div class="pair">
+      <figure>
+        <Pic src={gateRender} alt="В’їзна група на візуалізації: білий навіс, ворота і пост охорони" sizes="(min-width: 90rem) 570px, (min-width: 43.75rem) 40vw, 95vw" />
+        <figcaption>Візуалізація</figcaption>
+      </figure>
+      <figure data-reveal class="fact">
+        <div class="open"><Pic src={gatePhoto} alt="Та сама в’їзна група на фото: навіс, ворота, пост охорони і ґрунтовий під’їзд" sizes="(min-width: 90rem) 792px, (min-width: 43.75rem) 56vw, 95vw" /></div>
+        <figcaption>{PHOTO_DATE}</figcaption>
+      </figure>
+    </div>
+    <figure class="site">
+      <div class="shots">
+        <Pic class="a" src={ready} alt="Завершений будинок із темним фальцевим дахом і гаражем" sizes="(min-width: 90rem) 668px, (min-width: 43.75rem) 48vw, 95vw" />
+        <Pic class="b" src={gable} alt="Двоповерховий будинок із балконом і дерев’яним оздобленням" sizes="(min-width: 90rem) 356px, (min-width: 43.75rem) 26vw, 95vw" widths={[360, 560, 800, 1018]} />
+        <Pic class="c" src={row} alt="Ряд будинків уздовж вулиці містечка" sizes="(min-width: 43.75rem) 24vw, 1px" widths={[360, 560, 800]} />
+        <Pic class="d" src={frame} alt="Будинок на етапі фасадних робіт" sizes="(min-width: 43.75rem) 24vw, 95vw" widths={[360, 560, 800]} />
+      </div>
+      <figcaption>{PHOTO_DATE}</figcaption>
+    </figure>
+    <div class="foot">
+      <a class="btn" href={ask.progress} target="_blank" rel="noopener">Запитати про хід будівництва</a>
+      <FutureLink note={SOON}>Усі звіти</FutureLink>
+    </div>
+  </div>
+</Section>
+
+<style>
+  :global(.progress) { --pad-top: var(--section-l); padding-bottom: var(--section-s); }
+  .head p { margin-top: var(--space-md); max-width: 34em; }
+  .pair { display: grid; gap: var(--space-lg); margin-top: var(--space-xl); }
+  .pair :global(img) { width: 100%; }
+  .site { margin-top: var(--space-xl); }
+  .shots { display: grid; gap: var(--space-md); }
+  .shots :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .shots :global(.b) { aspect-ratio: 1; object-position: 50% 30%; }
+  .foot { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-sm) var(--space-xl); margin-top: var(--space-xl); }
+
+  @media (max-width: 43.7499rem) { .shots :global(.c) { display: none; } }
+  @media (min-width: 43.75rem) {
+    .pair { grid-template-columns: minmax(0, 1.2892fr) minmax(0, 1.791fr); gap: var(--gap); margin-top: var(--space-2xl); }
+    .site { margin-top: var(--space-2xl); }
+    .shots { grid-template-columns: minmax(0, 1.5fr) minmax(0, .8fr) minmax(0, .73fr); grid-template-rows: repeat(2, minmax(0, 1fr)); gap: var(--gap); aspect-ratio: 3.09; }
+    .shots :global(.a), .shots :global(.b) { grid-row: 1 / span 2; }
+    .shots :global(.b) { aspect-ratio: auto; }
+    .shots :global(img) { min-height: 0; }
+  }
+  @media (min-width: 68.75rem) {
+    .head { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: var(--space-xl); align-items: end; }
+    .head p { margin: 0 0 var(--space-xs); }
+  }
+
+  /* Effect 4: the photograph opens beside the render, from the project to the fact. */
+  @media (prefers-reduced-motion: no-preference) {
+    .open { transition: clip-path 400ms var(--ease-out); clip-path: inset(0); }
+    :global(.js) .fact:not(.is-visible) .open { clip-path: inset(0 0 100% 0); }
+  }
+  @media (prefers-reduced-motion: no-preference) and (min-width: 43.75rem) {
+    .open { transition-duration: 600ms; }
+    :global(.js) .fact:not(.is-visible) .open { clip-path: inset(0 100% 0 0); }
+  }
+</style>

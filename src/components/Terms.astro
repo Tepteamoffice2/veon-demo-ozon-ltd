@@ -1,0 +1,59 @@
+---
+import Section from "./Section.astro";
+import Pic from "./Pic.astro";
+import nebokray from "../assets/town/nebokray.jpg";
+import { ask } from "../data/site";
+const included = ["Мощення", "Терасна дошка", "Огорожа й ворота з автоматикою", "Підключення 20\u00a0кВт"];
+---
+<Section id="umovy" class="terms" labelledby="terms-title">
+  <div class="top">
+    <div class="copy">
+      <h2 id="terms-title">Розтермінування на&nbsp;12&nbsp;місяців</h2>
+      <div class="price">
+        <p class="lead">Вартість обраного будинку уточнюйте<br />у&nbsp;відділі продажу: у&nbsp;WhatsApp<br />або&nbsp;телефоном.</p>
+        <a class="btn" href={ask.price} target="_blank" rel="noopener">Дізнатися вартість</a>
+      </div>
+    </div>
+    <figure>
+      <Pic src={nebokray} alt="VILLA NEBOKRAY, візуалізація: будинок із терасою, мощенням і садом" sizes="(min-width: 68.75rem) 60vw, 100vw" />
+      <figcaption>VILLA NEBOKRAY, візуалізація</figcaption>
+    </figure>
+  </div>
+  <div class="example container">
+    <div>
+      <h3>Що входить у&nbsp;вартість VILLA&nbsp;NEBOKRAY</h3>
+      <p class="muted">Це приклад одного проєкту. Комплектацію інших будинків уточнюйте.</p>
+    </div>
+    <ul role="list">{included.map((t) => <li>{t}</li>)}</ul>
+  </div>
+</Section>
+
+<style>
+  :global(.terms) { --pad-top: var(--section-s); background: var(--color-surface); padding-bottom: var(--section-s); }
+  .copy { padding-inline: var(--gutter); }
+  .price { margin-top: var(--space-md); }
+  .price .btn { margin-top: var(--space-lg); }
+  .price .lead { max-width: 24em; }
+  figure { margin-top: var(--space-xl); }
+  figure :global(img) { width: 100%; }
+  figcaption { padding-inline: var(--gutter); }
+  .example { margin-top: var(--space-xl); }
+  h3 { max-width: 18em; }
+  .muted { margin-top: var(--space-xs); max-width: 30em; }
+  .example ul { margin-top: var(--space-lg); }
+  .example li { padding-block: var(--space-md); border-top: 1px solid var(--color-field); font-size: var(--text-lead); line-height: 1.35; }
+
+  @media (min-width: 43.75rem) {
+    .example ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--gap); }
+  }
+  @media (min-width: 68.75rem) {
+    /* The picture runs to the right edge of the screen, the words keep the page grid. */
+    .top { display: grid; grid-template-columns: max(var(--gutter), calc((100% - var(--container)) / 2 + var(--gutter))) calc((min(100%, var(--container)) - 2 * var(--gutter) - var(--space-xl)) * 5 / 12) minmax(0, 1fr); }
+    .copy { display: flex; flex-direction: column; justify-content: space-between; grid-column: 2; padding: 0 0 calc(var(--space-sm) + 1.4 * var(--text-sm)); }
+    figure { margin: 0 0 0 var(--space-xl); }
+    figure :global(img) { max-height: 40rem; object-fit: cover; object-position: 50% 70%; }
+    figcaption { padding-inline: 0; }
+    .example { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: var(--space-xl); margin-top: var(--space-2xl); }
+    .example ul { margin: 0; }
+  }
+</style>

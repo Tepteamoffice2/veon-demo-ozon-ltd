@@ -1,0 +1,52 @@
+---
+import Base from "../layouts/Base.astro";
+import Header from "../components/Header.astro";
+import Hero from "../components/Hero.astro";
+import Houses from "../components/Houses.astro";
+import Terms from "../components/Terms.astro";
+import Town from "../components/Town.astro";
+import Road from "../components/Road.astro";
+import Progress from "../components/Progress.astro";
+import Company from "../components/Company.astro";
+import Contacts from "../components/Contacts.astro";
+import Footer from "../components/Footer.astro";
+import BottomBar from "../components/BottomBar.astro";
+import { contacts, socials } from "../data/site";
+
+const title = "Котеджне містечко OZON Village біля Івано-Франківська";
+const description = "17 проєктів будинків від 149 до 406 м² із власною ділянкою в Чернієві. 15 хвилин до центру Івано-Франківська, охорона 24/7, розтермінування 12 місяців.";
+const schema = {
+  "@context": "https://schema.org",
+  "@graph": [
+    { "@type": "WebSite", name: "OZON Village", inLanguage: "uk", description },
+    {
+      "@type": "RealEstateAgent",
+      name: "OZON Development",
+      legalName: "ТОВ «ОЗОН ВІЛЕДЖ»",
+      telephone: "+380687020707",
+      email: contacts.mail.text,
+      address: { "@type": "PostalAddress", streetAddress: "вул. Гетьмана Мазепи, 72", addressLocality: "Івано-Франківськ", addressCountry: "UA" },
+      openingHoursSpecification: { "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], opens: "10:00", closes: "18:00" },
+      sameAs: socials.map((s) => s.href),
+    },
+  ],
+};
+---
+<Base lang="uk" title={title} description={description}>
+  <script is:inline type="application/ld+json" slot="head" set:html={JSON.stringify(schema)} />
+  <Header slot="header" />
+  <Hero />
+  <Houses />
+  <Terms />
+  <Town />
+  <Road />
+  <Progress />
+  <Company />
+  <Contacts />
+  <Footer slot="footer" />
+  <BottomBar slot="footer" />
+</Base>
+
+<script>
+  import "../scripts/reveal";
+</script>

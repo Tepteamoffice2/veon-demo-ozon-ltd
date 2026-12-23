@@ -1,0 +1,88 @@
+---
+import Section from "./Section.astro";
+import Pic from "./Pic.astro";
+import street from "../assets/build/street.jpg";
+import { mapRoute, plural, PHOTO_DATE } from "../data/site";
+const points = [
+  { min: 0, name: "OZON Village" },
+  { min: 3, name: "АЗС" },
+  { min: 8, name: "Супермаркет" },
+  { min: 10, name: "Школа й садок" },
+  { min: 12, name: "Парк Шевченка" },
+  { min: 14, name: "Офіс OZON" },
+  { min: 15, name: "Центр" },
+];
+---
+<Section id="doroha" rec="R-004" class="road" labelledby="road-title">
+  <div class="container">
+    <div class="top">
+      <figure>
+        <Pic src={street} alt="Вулиця містечка OZON Village із завершеними будинками" sizes="(min-width: 90rem) 564px, (min-width: 43.75rem) 40vw, 95vw" />
+        <figcaption>{PHOTO_DATE}</figcaption>
+      </figure>
+      <div class="copy">
+        <h2 id="road-title">До центру міста 15&nbsp;хвилин</h2>
+        <a class="btn" href={mapRoute} target="_blank" rel="noopener">Прокласти маршрут<span class="visually-hidden"> на карті, нова вкладка</span></a>
+      </div>
+    </div>
+    <ol class="line" role="list" data-reveal>
+      {points.map((p, i) => (
+        <li class:list={["point", i % 2 ? "point--below" : "point--above", { "point--first": i === 0, "point--last": i === points.length - 1 }]} style={`--m:${p.min};--i:${i}`}>
+          <span class="name">{p.name}</span>
+          <span class="min">{p.min}&nbsp;<span class="unit">{p.min === 0 ? "хв" : <><span aria-hidden="true">хв</span><span class="visually-hidden">{plural(p.min, "хвилина", "хвилини", "хвилин")}</span></>}</span></span>
+        </li>
+      ))}
+    </ol>
+  </div>
+</Section>
+
+<style>
+  :global(.road) { --pad-top: var(--section-s); background: var(--color-field); padding-bottom: var(--section-s); }
+  .top { display: flex; flex-direction: column-reverse; gap: var(--space-xl); }
+  figure :global(img) { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; object-position: 60% 40%; }
+  .btn { margin-top: var(--space-lg); }
+
+  /* Phone: an upright ruler, one minute is 32px. */
+  .line { position: relative; height: calc(15 * 32px); margin: var(--space-2xl) 0 var(--space-md); }
+  .line::before { content: ""; position: absolute; left: 5px; top: 0; width: 3px; height: 100%; background: var(--color-text); transform-origin: 50% 0; }
+  .point { position: absolute; left: 0; top: calc(var(--m) * 32px); display: flex; align-items: baseline; gap: var(--space-sm); height: 28px; margin-top: calc(var(--space-3xs) - var(--space-md)); padding-left: var(--space-xl); line-height: 28px; white-space: nowrap; }
+  .point::before { content: ""; position: absolute; left: 0; top: 7.5px; width: 13px; height: 13px; border: 3px solid var(--color-text); border-radius: 50%; background: var(--color-field); }
+  .point--first::before, .point--last::before { background: var(--color-text); }
+  .min { order: -1; min-width: 3.4em; font-family: var(--font-display); font-weight: 600; font-size: 1.25rem; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+  .unit { font-family: var(--font-body); font-size: var(--text-sm); font-weight: 400; letter-spacing: 0; }
+  .name { font-size: var(--text-md); }
+
+  @media (min-width: 43.75rem) {
+    .top { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-xl); align-items: center; }
+    figure :global(img) { aspect-ratio: 4 / 3; }
+    .copy { padding-bottom: var(--space-lg); }
+    .btn { margin-top: var(--space-xl); }
+    .line { height: 3px; margin: calc(var(--space-4xl) + var(--space-lg)) 0 var(--space-3xl); }
+    .line::before { left: 0; width: 100%; height: 3px; transform-origin: 0 50%; }
+    .point { left: calc(var(--m) / 15 * 100%); top: 1.5px; display: grid; justify-items: center; gap: 0; height: auto; margin: 0; padding: 0; line-height: 1.3; transform: translate(-50%, 0); }
+    .point--above { top: auto; bottom: 1.5px; padding-bottom: var(--space-lg); }
+    .point--below { padding-top: var(--space-lg); }
+    .point::before { left: calc(50% - 8px); top: -8px; width: 16px; height: 16px; }
+    .point--above::before { top: auto; bottom: -8px; }
+    .point--first { justify-items: start; transform: none; }
+    .point--first::before { left: 0; }
+    .point--last { justify-items: end; transform: translate(-100%, 0); }
+    .point--last::before { left: auto; right: 0; }
+    .min { order: 0; min-width: 0; font-size: clamp(1.375rem, 2.2vw, 1.75rem); }
+    .point--below .min { order: -1; }
+    .name { font-size: clamp(var(--text-sm), 1.2vw, var(--text-md)); }
+  }
+
+  /* Effect 3: the road runs from the village to the centre, the stops appear as it reaches them. */
+  @media (prefers-reduced-motion: no-preference) {
+    .line::before { transition: transform 600ms linear; }
+    .point::before { transition: transform var(--dur-state) var(--ease-out); transition-delay: calc(var(--m) * 40ms); }
+    :global(.js) .line:not(.is-visible)::before { transform: scaleY(0); }
+    :global(.js) .line:not(.is-visible) .point::before { transform: scale(0); }
+  }
+  @media (prefers-reduced-motion: no-preference) and (min-width: 43.75rem) {
+    .line::before { transition-duration: 900ms; }
+    .point::before { transition-delay: calc(var(--m) * 60ms); }
+    :global(.js) .line:not(.is-visible)::before { transform: scaleX(0); }
+  }
+</style>

@@ -1,0 +1,42 @@
+---
+import FutureLink from "./FutureLink.astro";
+import logo from "../assets/logo.svg?url";
+import { contacts, nav, socials, SOON } from "../data/site";
+const later = ["Послуги", "Новини та акції", "Політика конфіденційності"];
+---
+<footer class="footer">
+  <div class="container inner">
+    <div class="who">
+      <a class="plate" href="#top" aria-label="OZON Village, на початок сторінки"><img src={logo} width="60" height="60" alt="" /></a>
+      <div class="org">
+        <p>ТОВ&nbsp;«ОЗОН&nbsp;ВІЛЕДЖ»</p>
+        <a href={contacts.phone.href}>{contacts.phone.text}</a>
+        <a href={contacts.mail.href}>{contacts.mail.text}</a>
+      </div>
+    </div>
+    <div class="links">
+      <nav aria-label="Розділи сторінки"><ul>{nav.map((n) => <li><a href={n.href}>{n.text}</a></li>)}</ul></nav>
+      <ul>{later.map((t) => <li><FutureLink note={SOON}>{t}</FutureLink></li>)}</ul>
+      <ul aria-label="Соцмережі">{socials.map((s) => <li><a href={s.href} target="_blank" rel="noopener">{s.text}</a></li>)}</ul>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .footer { padding-bottom: var(--space-xl); }
+  .inner { display: grid; gap: var(--space-xl); }
+  .who { display: flex; align-items: center; gap: var(--space-md); }
+  .plate { display: grid; place-items: center; width: 88px; height: 88px; margin-left: calc(-1 * var(--gutter)); background: var(--color-text); }
+  .plate:focus-visible { outline-color: var(--color-accent); outline-offset: -5px; }
+  .plate img { width: 55px; height: 55px; }
+  .org a { display: flex; align-items: center; min-height: 44px; }
+  .links { display: grid; gap: var(--space-md); }
+  .links ul { display: flex; flex-wrap: wrap; column-gap: var(--space-lg); }
+  .links a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: underline; text-decoration-color: transparent; text-decoration-thickness: 2px; text-underline-offset: 0.25em; transition: text-decoration-color var(--dur-press) linear; }
+  .links a:hover { text-decoration-color: currentColor; }
+  @media (min-width: 56.25rem) {
+    .inner { grid-template-columns: auto minmax(0, 1fr); align-items: start; column-gap: var(--space-2xl); }
+    .links { gap: 0; padding-top: calc(var(--space-lg) - var(--space-3xs)); justify-items: end; }
+    .links ul { justify-content: flex-end; }
+  }
+</style>

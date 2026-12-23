@@ -1,0 +1,73 @@
+/* Hallmark · shape: scale street, picker first, two rulers · genre: modern-minimal · theme: custom · job: visit · idea: "Вулиця в масштабі" · vibe: "daylight, exact, open, neighbourly"
+ * paper: #FBFDFE + field #BCDAF0 · accent: #FFB228 · display: Geologica · body: Golos Text · hero: full-bleed street of three houses in one scale under the headline · nav: corner logo plate, six anchors and a phone, action after the fold · footer: light, two zones · imagery: client renders and dated site photos · signature: house frames sized by floor area
+ * axes: light/geometric sans/amber · posture: committed · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P5 H4 E4 S5 R4 V4 · weakest: H, seven dense blocks follow the hero; one action per block and quiet captions keep the order */
+/* Hallmark · answered F4 · the amber button cannot stand on the amber contacts block, so its dark twin works there; the outlined one only reveals more houses */
+/* Hallmark · answered F2 · the three dots are JavaScript spread syntax in the filter list, no prose uses them */
+/* Hallmark · answered F3 · every head takes text-wrap balance from the shared h1, h2, h3 rule in global.css */
+/* Hallmark · answered F17 · the point holds a minute count, a name and a word for screen readers; two short lines are visible */
+/* Hallmark · answered F20 · the lone item is the e-mail as a text link after three messenger buttons, a different kind of control */
+/* Hallmark · answered F25 · the phone list starts with six houses, the other houses open with the button under it */
+:root {
+  /* colour roles */
+  --color-bg: #FBFDFE;
+  --color-surface: #EEF5FA;
+  --color-field: #BCDAF0;
+  --color-text: #13222E;
+  --color-muted: #41576A;
+  --color-border: #6F889C;
+  --color-accent: #FFB228;
+  --color-accent-hover: #F59E00;
+  --color-accent-ink: #13222E;
+  --color-ink-hover: #41576A;
+  --color-focus: #13222E;
+
+  /* type */
+  --font-display: "Geologica", "Geologica Fallback", system-ui, sans-serif;
+  --font-body: "Golos Text", "Golos Text Fallback", system-ui, sans-serif;
+  --text-display: clamp(2.5rem, 1.48rem + 4.19vw, 5.5rem);
+  --text-display-2: clamp(1.5rem, 1.08rem + 1.71vw, 2.75rem);
+  --text-section: clamp(2rem, 1.442rem + 2.286vw, 3.5rem);
+  --text-title: clamp(1.5rem, 1.41rem + 0.38vw, 1.75rem);
+  --text-lead: clamp(1.0625rem, 0.97rem + 0.38vw, 1.3125rem);
+  --text-md: clamp(1rem, 0.977rem + 0.095vw, 1.0625rem);
+  --text-sm: 0.9375rem;
+  --text-phone: clamp(1.75rem, 9.2vw, 5.5rem);
+
+  /* spacing */
+  --space-3xs: 2px;
+  --space-2xs: 4px;
+  --space-xs: 8px;
+  --space-sm: 12px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 40px;
+  --space-2xl: 64px;
+  --space-3xl: 96px;
+  --space-4xl: 144px;
+  --gutter: 16px;
+  --gap: 16px;
+  --section-l: 80px;
+  --section-s: 64px;
+
+  /* form */
+  --container: 1440px;
+  --header-h: 64px;
+  --control-h: 52px;
+  --radius: 4px;
+  --z-bar: 200;
+  --z-nav: 300;
+  --z-skip: 500;
+  --z-tip: 600;
+
+  /* motion */
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+  --dur-press: 120ms;
+  --dur-state: 200ms;
+}
+@media (min-width: 43.75rem) {
+  :root { --gutter: 32px; --section-l: 112px; --section-s: 80px; }
+}
+@media (min-width: 68.75rem) {
+  :root { --section-l: 144px; --section-s: 96px; }
+}
