@@ -80,9 +80,10 @@ const total = steps.reduce((n, s) => n + s.side, 0);
   }
   /* One line from the width where it fits; a fixed break keeps the font swap from moving the page. */
   @media (min-width: 64rem) { .l1 { max-width: none; white-space: nowrap; } }
+  @media (min-width: 64rem) and (max-width: 68.7499rem) { .lead { max-width: none; } }
   @media (min-width: 68.75rem) {
     .text { margin-bottom: -6.7%; }
-    .note { position: absolute; right: var(--gutter); width: 25ch; padding: 0 0 var(--space-sm); text-align: right; bottom: calc(42.254vw * 2 / 3); }
+    .note { position: absolute; right: var(--gutter); width: 14rem; padding: 0 0 var(--space-sm); text-align: right; bottom: calc(42.254vw * 2 / 3); }
   }
   @media (max-width: 68.7499rem) {
     .range { font-size: clamp(0.9375rem, 0.2rem + 2.4vw, 1.5rem); }

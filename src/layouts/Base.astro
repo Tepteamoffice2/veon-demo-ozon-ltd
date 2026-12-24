@@ -4,6 +4,8 @@ import "../styles/fonts.css";
 import "../styles/global.css";
 import displayFont from "@fontsource-variable/geologica/files/geologica-cyrillic-wght-normal.woff2?url";
 import bodyFont from "@fontsource-variable/golos-text/files/golos-text-cyrillic-wght-normal.woff2?url";
+import displayLatin from "@fontsource-variable/geologica/files/geologica-latin-wght-normal.woff2?url";
+import bodyLatin from "@fontsource-variable/golos-text/files/golos-text-latin-wght-normal.woff2?url";
 
 interface Props { lang: string; title: string; description: string; canonical?: string; }
 const { lang, title, description, canonical } = Astro.props;
@@ -25,6 +27,8 @@ const { lang, title, description, canonical } = Astro.props;
     <link rel="icon" type="image/png" href="./favicon.png" />
     <link rel="preload" href={displayFont} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={bodyFont} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={displayLatin} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={bodyLatin} as="font" type="font/woff2" crossorigin />
     <slot name="head" />
   </head>
   <body id="top">

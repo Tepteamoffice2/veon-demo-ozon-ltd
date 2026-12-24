@@ -57,7 +57,8 @@ const months = ["січ", "лют", "бер", "кві", "тра", "чер", "л�
   .kids { width: 78%; margin-left: auto; }
   .kids__text { margin-top: var(--space-sm); font-size: var(--text-lead); line-height: 1.4; }
   .alley { margin-top: var(--space-2xl); }
-  .alley :global(img) { aspect-ratio: 4 / 3; object-fit: cover; }
+  /* Phone crop only: "auto" on wide screens would drop the space the browser keeps for the photo. */
+  @media (max-width: 43.7499rem) { .alley :global(img) { aspect-ratio: 4 / 3; object-fit: cover; } }
   .foot { margin-top: var(--space-lg); }
   .foot p { max-width: 36em; }
   .foot .btn { margin-top: var(--space-lg); }
@@ -68,7 +69,6 @@ const months = ["січ", "лют", "бер", "кві", "тра", "чер", "л�
     .season { grid-column: 1 / span 8; margin: 0; }
     .kids { grid-column: 9 / span 4; grid-row: 1 / span 2; width: auto; margin: var(--space-3xl) 0 0; }
     .alley { margin-top: var(--space-3xl); }
-    .alley :global(img) { aspect-ratio: auto; }
     .foot { display: flex; align-items: center; justify-content: space-between; gap: var(--space-xl); }
     .foot .btn { margin: 0; flex: none; }
   }
