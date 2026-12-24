@@ -20,7 +20,9 @@ const open = async (w, h, opts = {}) => {
   // From disk the browser refuses font preloads only; the fonts themselves load from CSS.
   p.on("requestfailed", (r) => { if (!(r.url().startsWith("file:") && r.url().endsWith(".woff2"))) p.errors.push(r.url()); });
   await p.addInitScript(() => { window.cls = 0; new PerformanceObserver((l) => { for (const e of l.getEntries()) if (!e.hadRecentInput) window.cls += e.value; }).observe({ type: "layout-shift", buffered: true }); });
-  await p.goto(url); await p.waitForTimeout(500);
+  // A dropped connection is retried; page errors are not.
+  for (let i = 1; ; i++) { try { await p.goto(url); break; } catch (e) { if (i === 4 || !/net::|Timeout/.test(e.message)) throw e; p.errors.length = 0; } }
+  await p.waitForTimeout(500);
   return p;
 };
 const names = (p) => p.$$eval("[data-list] > li:not([hidden]) .name", (n) => n.map((x) => x.textContent.replace("VILLA ", "")).sort().join(", "));

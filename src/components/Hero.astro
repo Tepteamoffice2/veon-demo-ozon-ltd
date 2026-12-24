@@ -16,7 +16,7 @@ const total = steps.reduce((n, s) => n + s.side, 0);
 <Section id="hero" rec="R-001,R-002" class="hero" labelledby="hero-title">
   <div class="text container">
     <h1 id="hero-title" data-rec="R-001,SEO-R001"><span class="l1">Будинок із власною ділянкою</span> <span class="l2">за 15 хвилин від центру Івано-Франківська</span></h1>
-    <p class="lead">Котеджне містечко OZON Village у Чернієві: 17&nbsp;проєктів, охорона 24/7, розтермінування 12&nbsp;місяців.</p>
+    <p class="lead">Котеджне містечко OZON Village у Чернієві: <br class="cut" />17&nbsp;проєктів, охорона 24/7, розтермінування 12&nbsp;місяців.</p>
     <a class="btn" href="#budynky">Підібрати будинок</a>
   </div>
   <ul class="street" role="list">
@@ -44,6 +44,7 @@ const total = steps.reduce((n, s) => n + s.side, 0);
   .l1 { font-size: var(--text-display); line-height: 1.02; letter-spacing: -0.035em; }
   .l2 { margin-top: var(--space-sm); font-size: var(--text-display-2); line-height: 1.1; letter-spacing: -0.025em; }
   .lead { margin-top: var(--space-md); max-width: 34em; }
+  .cut { display: none; }
   .btn { margin-top: var(--space-lg); }
 
   /* Phone: three steps from the left edge, one scale (k = 4.36vw), the words stand in the free sky. */
@@ -80,7 +81,7 @@ const total = steps.reduce((n, s) => n + s.side, 0);
   }
   /* One line from the width where it fits; a fixed break keeps the font swap from moving the page. */
   @media (min-width: 64rem) { .l1 { max-width: none; white-space: nowrap; } }
-  @media (min-width: 64rem) and (max-width: 68.7499rem) { .lead { max-width: none; } }
+  @media (min-width: 64rem) and (max-width: 68.7499rem) { .lead { max-width: none; } .cut { display: inline; } }
   @media (min-width: 68.75rem) {
     .text { margin-bottom: -6.7%; }
     .note { position: absolute; right: var(--gutter); width: 14rem; padding: 0 0 var(--space-sm); text-align: right; bottom: calc(42.254vw * 2 / 3); }
