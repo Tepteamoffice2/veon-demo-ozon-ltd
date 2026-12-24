@@ -5,6 +5,8 @@ import { defineConfig } from "astro/config";
 
 // The build must open from a domain root, from a subfolder (/<repo>/) and from disk (file://),
 // so every root-absolute asset address becomes relative after the build.
+// An address may start with the repository name: /<repo>/_astro/.
+const assets = /(?<=^|["'(,\s=])(?:\/[\w.-]+)?\/_astro\//g;
 const relativeAssets = {
   name: "relative-assets",
   hooks: {
@@ -14,9 +16,9 @@ const relativeAssets = {
         const file = path.join(root, String(entry));
         const up = path.relative(path.dirname(file), root).replaceAll("\\", "/") || ".";
         if (file.endsWith(".html")) {
-          fs.writeFileSync(file, fs.readFileSync(file, "utf8").replaceAll("/_astro/", `${up}/_astro/`));
+          fs.writeFileSync(file, fs.readFileSync(file, "utf8").replace(assets, `${up}/_astro/`));
         } else if (file.endsWith(".css")) {
-          fs.writeFileSync(file, fs.readFileSync(file, "utf8").replaceAll("/_astro/", `${up}/_astro/`));
+          fs.writeFileSync(file, fs.readFileSync(file, "utf8").replace(assets, `${up}/_astro/`));
         }
       }
       // Source originals that no page uses are not published.
